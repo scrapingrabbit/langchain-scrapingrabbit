@@ -25,3 +25,6 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install . "${{ matrix.langchain-core }}"
       - run: python -m unittest discover -s tests
+      # LangChain's own standard tool tests, which its integration listing expects.
+      - if: matrix.python == '3.13'
+        run: python -m pip install langchain-tests pytest && python -m pytest -q tests/standard
