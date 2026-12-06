@@ -49,6 +49,8 @@ def build_tool(client: Any, endpoint: Dict[str, Any], max_chars: int = DEFAULT_M
         args_schema=_input_model(endpoint),
         func=run,
         handle_tool_error=True,
+        # A missing or wrong argument goes back to the model as text instead of raising in hand-written agent loops.
+        handle_validation_error=True,
     )
 
 
