@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-scrapingrabbit"
+version = "0.1.0"
+description = "LangChain tools and document loader for the ScrapingRabbit web data API: YouTube transcripts and comments, TikTok, Instagram, X, Amazon, Google and SEO data for agents and RAG."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["langchain-core>=0.3.0,<2.0.0", "scrapingrabbit>=0.2.0,<1.0.0"]
+keywords = ["langchain", "tools", "agents", "rag", "document-loader", "scraping", "youtube-transcript", "tiktok", "instagram", "seo"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://scrapingrabbit.com"
+Documentation = "https://scrapingrabbit.com/docs"
+Repository = "https://github.com/scrapingrabbit/langchain-scrapingrabbit"
+Issues = "https://github.com/scrapingrabbit/langchain-scrapingrabbit/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["langchain_scrapingrabbit"]
