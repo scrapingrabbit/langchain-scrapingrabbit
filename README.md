@@ -2,7 +2,7 @@
 
 LangChain tools and a document loader for the [ScrapingRabbit](https://scrapingrabbit.com) web data API: YouTube transcripts and comments, TikTok, Instagram, X, Amazon, Google and SEO data for agents and RAG pipelines.
 
-- Every API endpoint (31) as a LangChain tool, with typed, described arguments.
+- Every API endpoint as a LangChain tool, with typed, described arguments.
 - API refusals come back to the agent as text it can act on, not as an exception that stops the run.
 - You pay credits only when a call returns data. Failed calls are free.
 - New accounts get 100 free credits and a first key, no card needed: [scrapingrabbit.com/login](https://scrapingrabbit.com/login).
@@ -15,6 +15,8 @@ export SCRAPINGRABBIT_API_KEY=sr_live_...
 ```
 
 ## Tools for agents
+
+The agent example also needs LangChain itself and a model package: `pip install langchain langchain-anthropic` and `export ANTHROPIC_API_KEY=...`.
 
 ```python
 from langchain.agents import create_agent

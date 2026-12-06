@@ -73,6 +73,11 @@ class LangChainTests(unittest.TestCase):
         result = self.tools()["scrapingrabbit_youtube_transcript"].invoke({"url": "nocaptions"})
         self.assertEqual(result, "UPSTREAM_NOT_FOUND: This video has no captions (failed calls are not charged)")
 
+    def test_missing_argument_comes_back_as_text(self):
+        result = self.tools()["scrapingrabbit_youtube_transcript"].invoke({})
+        self.assertIsInstance(result, str)
+        self.assertEqual(REQUESTS, [])
+
     def test_long_answers_are_cut(self):
         result = self.tools(max_chars=100)["scrapingrabbit_account_credits"].invoke({})
         self.assertTrue(result.endswith("[cut at 100 characters]"))
