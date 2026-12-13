@@ -9,8 +9,8 @@ from scrapingrabbit import ScrapingRabbit
 class ScrapingRabbitYouTubeTranscriptLoader(BaseLoader):
     """One Document per video: the transcript as plain text, with video id and language in the metadata.
 
-    Each video costs 1 credit when it returns a transcript; failures are free. A video without captions raises
-    scrapingrabbit.ScrapingRabbitError (code UPSTREAM_NOT_FOUND).
+    Each video is charged only when it returns a transcript (credits per call: https://scrapingrabbit.com/pricing);
+    failures are free. A video without captions raises scrapingrabbit.ScrapingRabbitError (code UPSTREAM_NOT_FOUND).
     """
 
     def __init__(self, urls: Union[str, Sequence[str]], api_key: Optional[str] = None, client: Optional[Any] = None):
