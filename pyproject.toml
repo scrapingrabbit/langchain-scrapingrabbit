@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "langchain-scrapingrabbit"
-version = "0.1.0"
+version = "0.1.1"
 description = "LangChain tools and document loader for the ScrapingRabbit web data API: YouTube transcripts and comments, TikTok, Instagram, X, Amazon, Google and SEO data for agents and RAG."
 readme = "README.md"
 license = "MIT"
