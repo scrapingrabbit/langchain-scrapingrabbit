@@ -5,7 +5,7 @@ LangChain tools and a document loader for the [ScrapingRabbit](https://scrapingr
 - Every API endpoint as a LangChain tool, with typed, described arguments.
 - API refusals come back to the agent as text it can act on, not as an exception that stops the run.
 - You pay credits only when a call returns data. Failed calls are free.
-- New accounts get 100 free credits and a first key, no card needed: [scrapingrabbit.com/login](https://scrapingrabbit.com/login).
+- New accounts get 1,000 free credits and a first key, no card needed: [scrapingrabbit.com/login](https://scrapingrabbit.com/login).
 
 ## Install
 
@@ -46,7 +46,7 @@ docs[0].page_content       # the transcript as plain text
 docs[0].metadata           # source, video_id, language, is_auto_generated
 ```
 
-One credit per video that returns a transcript. A video without captions raises `scrapingrabbit.ScrapingRabbitError` with code `UPSTREAM_NOT_FOUND`.
+A video is charged only when it returns a transcript (see [scrapingrabbit.com/pricing](https://scrapingrabbit.com/pricing) for credits per call). A video without captions raises `scrapingrabbit.ScrapingRabbitError` with code `UPSTREAM_NOT_FOUND`.
 
 ## Also available
 
